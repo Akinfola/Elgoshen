@@ -2,21 +2,21 @@
   "images": {
     "carouselOne": "img/carousel-1.jpg",
     "carouselTwo": "img/carousel-2.jpg",
-    "about": "img/about.jpg",
-    "donationOne": "img/donation-1.jpg",
+    "about": "img/gbhi-outreach-health-conversation-02.jpg",
+    "donationOne": "img/gbhi-outreach-speaker-01.jpg",
     "donationTwo": "img/donation-2.jpg",
     "donationThree": "img/donation-3.jpg",
-    "teamOne": "img/team-1.jpg",
+    "teamOne": "img/CEO_3.jpg",
     "teamTwo": "img/team-2.jpg",
     "teamThree": "img/team-3.jpg",
     "testimonialOne": "img/testimonial-1.jpg",
     "testimonialTwo": "img/testimonial-2.jpg",
     "testimonialThree": "img/testimonial-3.jpg",
-    "galleryOne": "img/gallery-1.jpg",
-    "galleryTwo": "img/gallery-2.jpg",
-    "galleryThree": "img/gallery-3.jpg",
-    "galleryFour": "img/gallery-4.jpg",
-    "galleryFive": "img/gallery-5.jpg",
-    "gallerySix": "img/gallery-6.jpg"
+    "galleryOne": "img/gbhi-outreach-speaker-01.jpg",
+    "galleryTwo": "img/gbhi-outreach-health-conversation-02.jpg",
+    "galleryThree": "img/gbhi-outreach-audience-01.jpg",
+    "galleryFour": "img/gbhi-outreach-community-talk-02.jpg",
+    "galleryFive": "img/gbhi-outreach-participants-02.jpg",
+    "gallerySix": "img/gbhi-outreach-audience-02.jpg"
   }
 }

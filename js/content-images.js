@@ -27,13 +27,14 @@
             var image = images[key];
             if (!image) return;
 
-            document.querySelectorAll('img[src="' + imagePaths[key] + '"]').forEach(function (element) {
-                element.src = image;
+            var source = imagePaths[key];
+            document.querySelectorAll('img[src="' + source + '"], img[src="/' + source + '"]').forEach(function (element) {
+                element.src = image.charAt(0) === '/' ? image : '/' + image;
             });
         });
     }
 
-    fetch('data/site-images.json', { cache: 'no-store' })
+    fetch('/data/site-images.json', { cache: 'no-store' })
         .then(function (response) { return response.ok ? response.json() : null; })
         .then(function (content) {
             if (content && content.images) replaceImages(content.images);
