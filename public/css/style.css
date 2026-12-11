@@ -134,6 +134,18 @@
     isolation: isolate;
 }
 
+@media (min-width: 992px) {
+    .nav-bar.fixed-top .navbar-nav.me-auto {
+        flex: 1 1 auto;
+        justify-content: space-evenly;
+        margin-right: 1rem !important;
+    }
+
+    .nav-bar.fixed-top .navbar-nav .nav-link {
+        margin-right: 0;
+    }
+}
+
 /* Give navigation dropdowns a clear slide-down motion when opened. */
 .navbar .dropdown-menu.show {
     animation: nav-dropdown-slide-down .22s ease-out both;
