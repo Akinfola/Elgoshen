@@ -1,6 +1,8 @@
 (function ($) {
     "use strict";
 
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // Spinner
     var spinner = function () {
         setTimeout(function () {
@@ -16,37 +18,68 @@
     new WOW().init();
 
 
-    // Keep the navigation visible as soon as the visitor scrolls.
-    var updateStickyNav = function () {
-        var isScrolled = $(window).scrollTop() > 0;
-        $('.nav-bar').toggleClass('fixed-top', isScrolled).css('padding', isScrolled ? '0' : '0px 90px');
-    };
-    updateStickyNav();
-    $(window).on('scroll resize', updateStickyNav);
-    
-    
-    // Mobile header colour
-    var updateMobileHeader = function () {
-        if ($(window).width() < 992) {
-            $('.nav-bar').toggleClass('mobile-scrolled', $(window).scrollTop() > 10);
-        } else {
-            $('.nav-bar').removeClass('mobile-scrolled');
+    // Update scroll UI once per frame to avoid repeated layout work while scrolling.
+    var navBar = document.querySelector('.nav-bar');
+    var navShell = navBar && navBar.parentElement;
+    var backToTop = document.querySelector('.back-to-top');
+    var scrollFramePending = false;
+
+    var updateScrollUI = function () {
+        var scrollY = window.scrollY || window.pageYOffset;
+        var isSmallScreen = window.matchMedia('(max-width: 765px)').matches;
+
+        if (navBar) {
+            var shouldPinNav = !isSmallScreen && scrollY > 0;
+            if (shouldPinNav && !navBar.classList.contains('fixed-top')) {
+                if (navShell) navShell.style.minHeight = navBar.offsetHeight + 'px';
+                navBar.classList.add('fixed-top');
+            } else if (!shouldPinNav && navBar.classList.contains('fixed-top')) {
+                navBar.classList.remove('fixed-top');
+                if (navShell) navShell.style.minHeight = '';
+            }
+            navBar.classList.toggle('mobile-scrolled', window.innerWidth < 992 && scrollY > 10);
         }
+
+        if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 300);
+        scrollFramePending = false;
     };
-    updateMobileHeader();
-    $(window).on('scroll resize', updateMobileHeader);
+
+    var queueScrollUIUpdate = function () {
+        if (scrollFramePending) return;
+        scrollFramePending = true;
+        window.requestAnimationFrame(updateScrollUI);
+    };
+
+    updateScrollUI();
+    window.addEventListener('scroll', queueScrollUIUpdate, {passive: true});
+    window.addEventListener('resize', queueScrollUIUpdate);
 
     // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
-        } else {
-            $('.back-to-top').fadeOut('slow');
-        }
-    });
     $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
         return false;
+    });
+
+    $(document).on('click', 'a[href*="#"]', function (event) {
+        var destination = new URL(this.href, window.location.href);
+        if (destination.origin !== window.location.origin ||
+            destination.pathname !== window.location.pathname ||
+            destination.search !== window.location.search || !destination.hash) return;
+
+        var target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+        if (!target) return;
+
+        event.preventDefault();
+        if (window.location.hash !== destination.hash) {
+            window.history.pushState(null, '', destination.hash);
+        }
+        target.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+        });
     });
 
 
@@ -169,11 +202,12 @@
 
     // Header carousel
     $(".header-carousel").owlCarousel({
-        animateOut: 'rotateOutUpRight',
-        animateIn: 'rotateInDownLeft',
+        animateOut: prefersReducedMotion ? false : 'fadeOut',
+        animateIn: prefersReducedMotion ? false : 'fadeIn',
         items: 1,
-        autoplay: true,
-        smartSpeed: 1000,
+        autoplay: !prefersReducedMotion,
+        autoplayTimeout: 6000,
+        smartSpeed: prefersReducedMotion ? 0 : 850,
         dots: false,
         loop: true,
         nav : true,
@@ -184,11 +218,30 @@
     });
 
 
+    // Outreach team photo carousel
+    $(".refuge-photo-carousel").owlCarousel({
+        items: 1,
+        animateIn: prefersReducedMotion ? false : 'zoomIn',
+        animateOut: prefersReducedMotion ? false : 'zoomOut',
+        autoplay: !prefersReducedMotion,
+        autoplayTimeout: 4500,
+        autoplayHoverPause: false,
+        smartSpeed: prefersReducedMotion ? 0 : 700,
+        dots: false,
+        loop: true,
+        nav: false,
+        navText: [
+            '<i class="bi bi-chevron-left"></i>',
+            '<i class="bi bi-chevron-right"></i>'
+        ]
+    });
+
+
     // Testimonials carousel
     $(".testimonial-carousel").owlCarousel({
         items: 1,
-        autoplay: true,
-        smartSpeed: 1000,
+        autoplay: !prefersReducedMotion,
+        smartSpeed: prefersReducedMotion ? 0 : 1000,
         animateIn: 'fadeIn',
         animateOut: 'fadeOut',
         dots: false,
