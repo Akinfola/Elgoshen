@@ -141,21 +141,17 @@
     }
 
     .nav-bar.fixed-top .navbar-collapse {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) auto;
+        display: flex !important;
+        justify-content: flex-start;
         align-items: center;
-        column-gap: 1.5rem;
     }
 
     .nav-bar.fixed-top .navbar-nav.me-auto {
         display: flex;
-        width: 100%;
-        justify-content: space-between;
-        margin: 0 !important;
-    }
-
-    .nav-bar.fixed-top .navbar-nav .nav-link {
-        margin-right: 0;
+        flex: 0 0 auto;
+        width: auto;
+        justify-content: flex-start;
+        margin: 0 auto 0 0 !important;
     }
 
     .nav-bar.fixed-top .navbar-collapse > .d-flex.ms-auto {
