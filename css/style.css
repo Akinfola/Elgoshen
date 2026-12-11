@@ -135,14 +135,31 @@
 }
 
 @media (min-width: 992px) {
+    .nav-bar.fixed-top {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .nav-bar.fixed-top .navbar-collapse {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 1.5rem;
+    }
+
     .nav-bar.fixed-top .navbar-nav.me-auto {
-        flex: 1 1 auto;
-        justify-content: space-evenly;
-        margin-right: 1rem !important;
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        margin: 0 !important;
     }
 
     .nav-bar.fixed-top .navbar-nav .nav-link {
         margin-right: 0;
+    }
+
+    .nav-bar.fixed-top .navbar-collapse > .d-flex.ms-auto {
+        margin-left: 0 !important;
     }
 }
 
