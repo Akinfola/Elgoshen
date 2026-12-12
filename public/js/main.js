@@ -200,21 +200,18 @@
     }, {offset: '80%'});
 
 
-    // Header carousel
-    $(".header-carousel").owlCarousel({
-        animateOut: prefersReducedMotion ? false : 'fadeOut',
-        animateIn: prefersReducedMotion ? false : 'fadeIn',
+    // Welcome hero background carousel
+    $(".welcome-photo-carousel").owlCarousel({
         items: 1,
-        autoplay: !prefersReducedMotion,
-        autoplayTimeout: 6000,
-        smartSpeed: prefersReducedMotion ? 0 : 850,
-        dots: false,
         loop: true,
-        nav : true,
-        navText : [
-            '<i class="bi bi-chevron-left"></i>',
-            '<i class="bi bi-chevron-right"></i>'
-        ]
+        autoplay: !prefersReducedMotion,
+        autoplayTimeout: 5000,
+        autoplayHoverPause: false,
+        animateIn: prefersReducedMotion ? false : 'fadeIn',
+        animateOut: prefersReducedMotion ? false : 'fadeOut',
+        smartSpeed: prefersReducedMotion ? 0 : 1100,
+        dots: false,
+        nav: false
     });
 
 
