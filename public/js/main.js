@@ -3,15 +3,43 @@
 
     var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
+    // Keep the animated brand loader visible until page assets finish loading.
+    var pageLoader = document.getElementById('page-loader');
+    var loaderStartedAt = Date.now();
+    var hidePageLoader = function () {
+        var minimumDuration = prefersReducedMotion ? 0 : 1750;
+        var remainingTime = Math.max(0, minimumDuration - (Date.now() - loaderStartedAt));
+        window.setTimeout(function () {
+            if (pageLoader) pageLoader.classList.remove('show');
+        }, remainingTime);
     };
-    spinner();
+    if (pageLoader) {
+        if (document.readyState === 'complete') hidePageLoader();
+        else window.addEventListener('load', hidePageLoader, { once: true });
+    }
+
+    // Replay the logo drawing before navigating to another page on this site.
+    var pageNavigationPending = false;
+    document.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || prefersReducedMotion || pageNavigationPending) return;
+        var link = event.target.closest && event.target.closest('a[href]');
+        if (!link || (link.target && link.target.toLowerCase() !== '_self') || link.hasAttribute('download')) return;
+
+        var destination;
+        try { destination = new URL(link.href, window.location.href); }
+        catch (_) { return; }
+        if (destination.origin !== window.location.origin || !(/\.html$/i.test(destination.pathname) || destination.pathname.endsWith('/'))) return;
+        if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
+
+        event.preventDefault();
+        pageNavigationPending = true;
+        pageLoader.classList.add('show');
+        var animatedParts = pageLoader.querySelectorAll('.page-loader-mark, .page-loader-trace path, .page-loader-color');
+        animatedParts.forEach(function (part) { part.style.animation = 'none'; });
+        void pageLoader.offsetWidth;
+        animatedParts.forEach(function (part) { part.style.removeProperty('animation'); });
+        window.setTimeout(function () { window.location.assign(destination.href); }, 2100);
+    });
     
     
     // Initiate the wowjs

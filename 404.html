@@ -32,21 +32,26 @@
 </head>
 
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    <div id="page-loader" class="show" role="status" aria-label="Loading El-Goshen Foundation">
+        <div class="page-loader-content">
+            <div class="page-loader-mark" aria-hidden="true">
+                <img class="page-loader-guide" src="img/el-goshen-logo.png" alt="">
+                <svg class="page-loader-trace" viewBox="0 0 914 875" focusable="false">
+                    <path class="loader-trace-gold" pathLength="1" d="M 465 829 C 404 779 292 782 194 724 C 103 670 54 579 50 476 C 46 363 97 258 184 194 C 222 166 270 145 320 131" />
+                    <path class="loader-trace-green" pathLength="1" d="M 606 150 C 721 189 807 268 848 378 C 885 478 864 599 804 690 C 738 783 622 812 465 829" />
+                    <path class="loader-trace-gold" pathLength="1" d="M 334 24 C 350 82 399 108 454 139 C 486 157 487 192 465 220 C 445 246 412 257 381 278 C 397 239 376 211 348 194 C 382 206 422 204 447 184 C 408 170 365 153 345 119 C 329 91 326 55 334 24" />
+                </svg>
+                <img class="page-loader-color" src="img/el-goshen-logo.png" alt="">
+            </div>
+        </div>
     </div>
-    <!-- Spinner End -->
 
 
     <!-- Topbar Start -->
     <div class="container-fluid bg-secondary top-bar wow fadeIn" data-wow-delay="0.1s">
         <div class="row align-items-center h-100">
             <div class="col-lg-4 text-start">
-                <a href="index.html">
-                    <h1 class="display-5 text-primary m-0 brand-name">ElGoshen<span class="text-dark">Foundation</span></h1>
-                </a>
+                <a href="index.html" class="brand-lockup" aria-label="El-Goshen Development Foundation"><img class="brand-logo" src="img/el-goshen-logo.png" alt="" aria-hidden="true"><h1 class="display-5 text-primary m-0 brand-name">El-Goshen<span class="text-dark"> Development Foundation</span></h1></a>
             </div>
             <div class="col-lg-8 d-none d-lg-block">
                 <div class="row">
@@ -94,7 +99,7 @@
     <div class="container-fluid bg-secondary px-0 wow fadeIn" data-wow-delay="0.1s">
         <div class="nav-bar">
             <nav class="navbar navbar-expand-lg bg-primary navbar-dark px-4 py-lg-0">
-                <a href="index.html" class="mobile-brand d-lg-none">El-Goshen <span>Development Foundation</span></a>
+                <a href="index.html" class="mobile-brand d-lg-none"><img class="brand-logo brand-logo-mobile" src="img/el-goshen-logo.png" alt="" aria-hidden="true"><span class="mobile-brand-copy">El-Goshen<span>Development Foundation</span></span></a>
                 <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
                     data-bs-target="#navbarCollapse">
                     <span class="navbar-toggler-icon"></span>
