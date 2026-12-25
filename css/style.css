@@ -1619,3 +1619,76 @@ body.dark-mode .form-control::placeholder {
         gap: .5rem;
     }
 }
+
+@media (max-width: 765px) {
+    .navbar .mobile-brand {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .55rem;
+        text-align: left;
+    }
+
+    .navbar .mobile-brand-copy {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: left;
+        line-height: 1.05;
+        font-size: clamp(.95rem, 4vw, 1.2rem);
+        letter-spacing: -.35px;
+    }
+}
+
+@media (max-width: 375px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 42px;
+        column-gap: 8px;
+        align-items: center;
+        justify-content: initial;
+        padding-right: 8px !important;
+        padding-left: 8px !important;
+    }
+
+    .navbar .mobile-brand {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        width: 100%;
+        gap: 7px;
+        height: 44px;
+        margin: 0 !important;
+    }
+
+    .navbar .brand-logo-mobile {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .navbar .mobile-brand-copy {
+        font-size: .9rem;
+        letter-spacing: -.45px;
+        line-height: 1.04;
+    }
+
+    .navbar .navbar-toggler {
+        grid-column: 2;
+        grid-row: 1;
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        margin: 0 !important;
+        justify-self: end;
+    }
+
+    .navbar .navbar-collapse {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    .navbar > .d-flex.align-items-center.ms-auto {
+        display: none !important;
+    }
+}
